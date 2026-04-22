@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion d'École - EduManager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <h1>📚 EddyManager</h1>
+        <p>Gestion scolaire moderne</p>
+    </div>
+    <div class="nav-menu">
+        <button class="nav-btn" data-page="accueil">🏠 Accueil</button>
+        <button class="nav-btn" data-page="eleves">👩‍🎓 Élèves</button>
+        <button class="nav-btn" data-page="enseignants">👨‍🏫 Enseignants</button>
+        <button class="nav-btn" data-page="histoire">📖 Histoire</button>
+        <button class="nav-btn" data-page="matieres">📘 Matières</button>
+        <button class="nav-btn" data-page="emploi">📅 Emploi du temps</button>
+    </div>
+</header>
+
+<div class="container">
+    <!-- PAGE ACCUEIL -->
+    <div id="accueil" class="page">
+        <div class="card">
+            <h2>🏫 Bienvenue sur la plateforme de gestion</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 1rem;">Gérez les élèves, enseignants, consultez l'histoire et l'emploi du temps.</p>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>👩‍🎓 Module Élèves</h3>
+                    <p>Écolage selon la classe :</p>
+                    <ul style="margin-top: 10px; padding-left: 20px;">
+                        <li>6ème à 3ème : 15 000 Ar</li>
+                        <li>Au-delà de 3ème : 20 000 Ar</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h3>👨‍🏫 Module Enseignants</h3>
+                    <p>Gestion complète des professeurs avec leur fonction</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📅 Emploi du temps</h3>
+                    <p>Ajout, modification et suppression des cours</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE ÉLÈVES -->
+    <div id="eleves" class="page">
+        <div class="card">
+            <h2>➕ Inscription élève</h2>
+            <form id="eleveForm">
+                <div class="form-group">
+                    <label>Nom</label>
+                    <input type="text" id="eleveNom" placeholder="Nom" required>
+                </div>
+                <div class="form-group">
+                    <label>Prénom</label>
+                    <input type="text" id="elevePrenom" placeholder="Prénom" required>
+                </div>
+                <div class="form-group">
+                    <label>Classe</label>
+                    <select id="eleveClasse">
+                        <option value="6eme">6ème</option>
+                        <option value="5eme">5ème</option>
+                        <option value="4eme">4ème</option>
+                        <option value="3eme">3ème</option>
+                        <option value="2nde">2nde</option>
+                        <option value="1ere">1ère</option>
+                        <option value="Terminale">Terminale</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Écolage (Ar) : <span id="montantEcolageAffiche">—</span></label>
+                    <input type="text" id="eleveEcolage" readonly style="background:#f1f5f9;">
+                </div>
+                <button type="submit">📌 Enregistrer l'élève</button>
+            </form>
+        </div>
+        <div class="card">
+            <h2>📋 Liste des élèves</h2>
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr><th>Nom</th><th>Prénom</th><th>Classe</th><th>Écolage (Ar)</th><th>Action</th></tr>
+                    </thead>
+                    <tbody id="eleveListBody"><tr><td colspan="5" style="text-align:center;">Aucun élève inscrit</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE ENSEIGNANTS -->
+    <div id="enseignants" class="page">
+        <div class="card">
+            <h2>📝 Enregistrer un enseignant</h2>
+            <form id="enseignantForm">
+                <div class="form-group"><label>Nom</label><input type="text" id="ensNom" required></div>
+                <div class="form-group"><label>Prénom</label><input type="text" id="ensPrenom" required></div>
+                <div class="form-group"><label>Fonction</label><input type="text" id="ensFonction" placeholder="ex: Mathématiques" required></div>
+                <button type="submit">👨‍🏫 Ajouter enseignant</button>
+            </form>
+        </div>
+        <div class="card">
+            <h2>👥 Corps enseignant</h2>
+            <table>
+                <thead><tr><th>Nom</th><th>Prénom</th><th>Fonction</th><th>Action</th></tr></thead>
+                <tbody id="enseignantListBody"><tr><td colspan="4">Aucun enseignant</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PAGE HISTOIRE -->
+    <div id="histoire" class="page">
+        <div class="card">
+            <h2>📜 Notre héritage</h2>
+            <p>Fondée en 2026, l'École Moderne d'Origine Scientifique  (EOS) a toujours placé l'innovation pédagogique au cœur de ses valeurs.nous formons des citoyens responsables, créatifs et engagés.</p>
+            <p>Notre établissement s'étend aujourd'hui sur 2 hectares, accueille plus de 800 élèves de la 6ème à la Terminale. Grâce à une équipe enseignante dynamique et des infrastructures modernes, nous perpétuons une tradition d'excellence.</p>
+            <div class="citation">🌟 "L'éducation est l'arme la plus puissante pour changer le monde" — Nelson Mandela.</div>
+        </div>
+    </div>
+
+    <!-- PAGE MATIERES -->
+    <div id="matieres" class="page">
+        <div class="card">
+            <h2>📚 Matières enseignées</h2>
+            <div class="matieres-grid" id="matiereListe"></div>
+        </div>
+    </div>
+
+    <!-- PAGE EMPLOI DU TEMPS -->
+    <div id="emploi" class="page">
+        <div class="card">
+            <h2>📅 Emploi du temps</h2>
+            <div class="edt-actions">
+                <div class="form-group"><label>Matière</label><input type="text" id="newCoursName" placeholder="ex: Mathématiques"></div>
+                <div class="form-group"><label>Créneau</label><input type="text" id="newCoursJour" placeholder="Lundi 8h-10h"></div>
+                <button id="btnAjouterCours">➕ Ajouter</button>
+            </div>
+            <table>
+                <thead><tr><th>Matière</th><th>Créneau</th><th>Actions</th></tr></thead>
+                <tbody id="edtTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<footer>TEL: 0382472624 </footer>
+
+<script src="script.js"></script>
+</body>
+</html>

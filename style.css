@@ -1,0 +1,250 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+body {
+    background: #f0f4f8;
+    color: #1e2a3e;
+    line-height: 1.5;
+}
+
+header {
+    background: linear-gradient(135deg, #0b3b5f, #1b4f72);
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo-area h1 {
+    font-size: 1.7rem;
+}
+
+.logo-area p {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.nav-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 0.8rem;
+}
+
+.nav-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.5rem 1.2rem;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.nav-btn:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+}
+
+.nav-btn.active {
+    background: #ffb347;
+    color: #1e2a3e;
+}
+
+.container {
+    max-width: 1300px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.active-page {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+.card {
+    background: white;
+    border-radius: 28px;
+    padding: 1.8rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+}
+
+.card h2 {
+    color: #0b3b5f;
+    border-left: 6px solid #ffb347;
+    padding-left: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+label {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.4rem;
+    color: #2c3e50;
+}
+
+input, select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 20px;
+    font-size: 1rem;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #ffb347;
+}
+
+button {
+    background: #0b3b5f;
+    color: white;
+    border: none;
+    padding: 0.7rem 1.5rem;
+    border-radius: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+button:hover {
+    background: #ffb347;
+    color: #1e2a3e;
+}
+
+.btn-danger {
+    background: #b91c1c;
+}
+
+.btn-danger:hover {
+    background: #991b1b;
+    color: white;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #eef2ff;
+    color: #0b3b5f;
+}
+
+.matieres-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.matiere-tag {
+    background: #0b3b5f;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 40px;
+    font-weight: 500;
+}
+
+.edt-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    align-items: flex-end;
+}
+
+.edt-actions .form-group {
+    margin-bottom: 0;
+    flex: 1;
+}
+
+.edit-icon, .delete-icon {
+    cursor: pointer;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    border: none;
+    margin: 0 4px;
+}
+
+.edit-icon {
+    background: #fbbf24;
+    color: #1e293b;
+}
+
+.delete-icon {
+    background: #f87171;
+    color: white;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.feature-card {
+    background: #f8fafc;
+    padding: 1.5rem;
+    border-radius: 20px;
+}
+
+.feature-card h3 {
+    color: #0b3b5f;
+    margin-bottom: 1rem;
+}
+
+.citation {
+    background: #fef3e8;
+    border-radius: 24px;
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    margin: 2rem 0 1rem;
+    padding: 1rem;
+    color: #5a6e7c;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 680px) {
+    .nav-menu { justify-content: center; }
+    .card { padding: 1.2rem; }
+}
